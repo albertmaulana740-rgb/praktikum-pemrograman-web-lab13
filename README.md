@@ -3,13 +3,8 @@
 Aplikasi web **PHP OOP + MySQL** dengan autentikasi, CRUD artikel, serta **pencarian dan pagination AJAX**.
 Lanjutan dari [Praktikum 10–11](docs/README_Praktikum_11.md).
 
-| | |
-|---|---|
-| **Nama** | _isi nama Anda_ |
-| **NIM** | _isi NIM Anda_ |
-| **Kelas** | _isi kelas Anda_ |
-| **Dosen** | _isi nama dosen_ |
-| **Mata Kuliah** | Pemrograman Web — S1 Teknik Informatika |
+NAMA:ALBERT MAULANA
+NIM:312510162
 
 ## Daftar Isi
 
@@ -239,8 +234,4 @@ _Belum dilakukan. Isi setelah diuji kepada minimal 3 responden._
 | R2 | | | |
 | R3 | | | |
 
-## Keterbatasan
 
-- Semua pengguna yang login masih dapat mengubah atau menghapus artikel siapa pun.
-- Logout masih memakai GET.
-- Pencarian `LIKE %kata%` kurang efisien untuk data yang sangat besar.
