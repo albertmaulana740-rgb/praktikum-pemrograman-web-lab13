@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #222; background: #f4f6f8; }
+.site-header { background: #1f3a5f; color: #fff; padding: 14px 24px; display: flex; gap: 16px; align-items: baseline; }
+.site-header h1 { margin: 0; font-size: 22px; }
+.site-header span { font-size: 13px; opacity: .8; }
+.layout { display: flex; min-height: 70vh; }
+.sidebar { width: 210px; background: #e3e9f0; padding: 16px; }
+.sidebar nav a { display: block; padding: 8px 10px; margin-bottom: 4px; color: #1f3a5f; text-decoration: none; border-radius: 4px; }
+.sidebar nav a:hover { background: #cfd9e6; }
+.content { flex: 1; padding: 24px; max-width: 760px; }
+form label { display: block; margin-top: 12px; font-weight: bold; }
+form input, form textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #aab4c0; border-radius: 4px; font: inherit; }
+button { margin-top: 14px; padding: 8px 18px; background: #1f3a5f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+button.danger { background: #b3261e; margin: 0; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #ccd3db; padding: 8px; text-align: left; vertical-align: top; }
+th { background: #dde5ee; }
+.pesan { padding: 10px; border-radius: 4px; background: #fff3cd; border: 1px solid #ffe08a; }
+.pesan.ok { background: #d9f2e0; border-color: #9bd3ab; }
+.inline { display: inline; }
+.site-footer { text-align: center; padding: 12px; font-size: 12px; color: #667; }
+
+/* Praktikum 13 */
+.content { min-width: 0; max-width: 960px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.toolbar .grow { flex: 1; min-width: 180px; }
+select { display: block; padding: 8px; margin-top: 4px; border: 1px solid #aab4c0; border-radius: 4px; font: inherit; }
+.table-wrap { overflow-x: auto; }
+td.isi { white-space: pre-line; overflow-wrap: anywhere; }
+#pagination { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#pagination button { padding: 6px 12px; }
+#pagination button:disabled { opacity: .4; cursor: default; }
+#pagination button[aria-current="page"] { background: #e08a00; }
+@media (max-width: 600px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .content { padding: 16px; }
+}
+#article-list { min-height: 75vh; }

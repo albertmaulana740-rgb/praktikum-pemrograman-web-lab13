@@ -1,0 +1,70 @@
+--- 1 GET register
+<h2>Registrasi Pengguna</h2>
+--- 2 email invalid/nama kosong
+class="pesan">Nama dan email yang valid wajib diisi.
+--- 3 password <8
+class="pesan">Password minimal 8 karakter.
+--- 3b konfirmasi beda
+class="pesan">Konfirmasi password tidak sama.
+--- 5 registrasi valid
+class="pesan ok">Registrasi berhasil. Silakan login.
+--- 4 email duplikat
+class="pesan">Email sudah terdaftar.
+--- 5b hash di DB
+id	nama	email	hash_awal	len	role
+1	Budi	budi@example.com	$2y$10$RBGi3vvBgrCc8	60	user
+--- 6 login password salah
+class="pesan">Email atau password tidak sesuai.
+--- 6b email tak terdaftar (pesan sama)
+class="pesan">Email atau password tidak sesuai.
+--- 8 dashboard tanpa login
+302 http://127.0.0.1:8080/Lab10Web/auth/login
+--- 8b tambah artikel tanpa login
+302 http://127.0.0.1:8080/Lab10Web/auth/login
+--- 8c hapus tanpa login
+302 http://127.0.0.1:8080/Lab10Web/auth/login
+--- 7 login benar
+302 http://127.0.0.1:8080/Lab10Web/dashboard/index
+--- 7b dashboard
+<p>Selamat datang, Budi.</p>
+<p>Email: budi@example.com</p>
+<p>Role: user</p>
+--- 9 refresh dashboard
+200
+--- sidebar login
+href="/Lab10Web/dashboard/index" href="/Lab10Web/profil/index" href="/Lab10Web/artikel/index" href="/Lab10Web/artikel/tambah" href="/Lab10Web/auth/logout" href="/Lab10Web/auth/logout" 
+--- 12 role user ke admin
+403 - Anda tidak memiliki hak akses. [403]
+--- profil
+<td>Budi</td> <td>budi@example.com</td> <td>user</td> 
+--- CRUD tambah
+302 http://127.0.0.1:8080/Lab10Web/artikel/index
+--- CRUD list (HTML di-escape)
+Judul Uji &lt;b&gt;x&lt;/b&gt;
+--- CRUD ubah
+302 http://127.0.0.1:8080/Lab10Web/artikel/index
+1
+--- CRUD hapus via GET ditolak
+405
+--- CRUD hapus POST
+302
+1
+--- 10 logout
+302 http://127.0.0.1:8080/Lab10Web/auth/login
+--- 10b dashboard setelah logout
+302 http://127.0.0.1:8080/Lab10Web/auth/login
+--- 11 route tak terdaftar
+<h2>404 - Modul atau halaman tidak ditemukan</h2>
+ [404]
+--- route admin tanpa login
+302 http://127.0.0.1:8080/Lab10Web/auth/login
+--- 12b jadikan admin via SQL
+            <a href="/Lab10Web/admin/kelola">Kelola Pengguna</a> <h2>Kelola Pengguna (Admin)</h2>         <td>1</td>         <td>Budi</td>         <td>budi@example.com</td>         <td>admin</td>  [200] 
+--- role=admin lewat form register diabaikan
+hax@example.com	user
+--- session id berubah setelah login
+BERUBAH (OK)
+--- cookie flags
+#HttpOnly_127.0.0.1	FALSE	/	FA
+
+== PHP log (warning/error) ==

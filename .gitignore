@@ -1,0 +1,7 @@
+# Konfigurasi lokal / OS / editor
+.env
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log

@@ -1,0 +1,13 @@
+[Tue Dec 22 19:25:17.552846 2026] [php:error] [pid 8993] [client 127.0.0.1:42038] PHP Fatal error:  Uncaught TypeError: trim(): Argument #1 ($string) must be of type string, array given in /var/www/html/Lab10Web/module/artikel/tambah.php:7
+Stack trace:
+#0 /var/www/html/Lab10Web/module/artikel/tambah.php(7): trim()
+#1 /var/www/html/Lab10Web/index.php(67): require('...')
+#2 {main}
+  thrown in /var/www/html/Lab10Web/module/artikel/tambah.php on line 7
+[Tue Dec 22 19:25:42.137402 2026] [php:error] [pid 8992] [client 127.0.0.1:43220] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'judul' at row 1 in /var/www/html/Lab10Web/class/Database.php:76
+Stack trace:
+#0 /var/www/html/Lab10Web/class/Database.php(76): mysqli_stmt->execute()
+#1 /var/www/html/Lab10Web/module/artikel/tambah.php(14): Database->insert()
+#2 /var/www/html/Lab10Web/index.php(67): require('...')
+#3 {main}
+  thrown in /var/www/html/Lab10Web/class/Database.php on line 76

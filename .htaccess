@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /Lab13Web/
+
+# Jika file/folder fisik ada (mis. assets/style.css), tampilkan langsung
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Selain itu, teruskan ke front controller (index.php/modul/halaman)
+RewriteRule ^(.*)$ index.php/$1 [L]

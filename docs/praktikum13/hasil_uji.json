@@ -1,0 +1,262 @@
+[
+ {
+  "id": "TC-01",
+  "fitur": "Login valid",
+  "langkah": "Email dan password benar",
+  "harap": "Masuk ke dashboard",
+  "aktual": "Diarahkan ke /dashboard/index",
+  "status": "PASS",
+  "bukti": "TC01.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-02",
+  "fitur": "Login tidak valid",
+  "langkah": "Password salah",
+  "harap": "Ditolak, pesan umum",
+  "aktual": "Pesan: Email atau password tidak sesuai.",
+  "status": "PASS",
+  "bukti": "TC02.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-03",
+  "fitur": "Akses tanpa sesi",
+  "langkah": "Buka dashboard tanpa login",
+  "harap": "Diarahkan ke login",
+  "aktual": "Diarahkan ke /auth/login",
+  "status": "PASS",
+  "bukti": "TC03.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-04",
+  "fitur": "Logout",
+  "langkah": "Logout, Back, lalu reload",
+  "harap": "Halaman terlindungi minta login",
+  "aktual": "Diarahkan ke /auth/login",
+  "status": "PASS",
+  "bukti": "TC04.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-05",
+  "fitur": "Validasi form",
+  "langkah": "Judul dan isi hanya spasi",
+  "harap": "Pesan validasi, data tidak disimpan",
+  "aktual": "Pesan 'wajib diisi' tampil, jumlah data tetap 201",
+  "status": "PASS",
+  "bukti": "TC05.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-06",
+  "fitur": "Create",
+  "langkah": "Tambah satu data valid",
+  "harap": "Tersimpan dan tampil",
+  "aktual": "Data tampil di baris teratas",
+  "status": "PASS",
+  "bukti": "TC06.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-07",
+  "fitur": "Update",
+  "langkah": "Ubah judul data uji",
+  "harap": "Perubahan tersimpan",
+  "aktual": "Judul baru tampil",
+  "status": "PASS",
+  "bukti": "TC07.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-08",
+  "fitur": "Delete",
+  "langkah": "Hapus data uji dan konfirmasi",
+  "harap": "Data tidak tampil lagi",
+  "aktual": "Konfirmasi muncul, data terhapus",
+  "status": "PASS",
+  "bukti": "TC08.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-09",
+  "fitur": "API berhasil",
+  "langkah": "GET ?q=PHP&page=1",
+  "harap": "200, JSON success/data/pagination",
+  "aktual": "HTTP 200, total 25",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "TC-10",
+  "fitur": "API gagal",
+  "langkah": "GET ?q[]=x (input tidak valid)",
+  "harap": "400, JSON error tanpa detail internal",
+  "aktual": "HTTP 400: Kata kunci tidak valid (maksimal 100 karakter).",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-01",
+  "fitur": "Halaman pertama",
+  "langkah": "Buka daftar",
+  "harap": "Maks. 10 data, info halaman benar",
+  "aktual": "10 data, Halaman 1 dari 21",
+  "status": "PASS",
+  "bukti": "AJ01.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-02",
+  "fitur": "Halaman berikutnya",
+  "langkah": "Klik Berikutnya",
+  "harap": "Data berubah tanpa reload",
+  "aktual": "Data halaman 2 tampil, tanpa reload",
+  "status": "PASS",
+  "bukti": "AJ02.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-03",
+  "fitur": "Halaman sebelumnya",
+  "langkah": "Klik Sebelumnya",
+  "harap": "Kembali ke halaman 1",
+  "aktual": "Data halaman 1 tampil kembali",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-04",
+  "fitur": "Pencarian cocok",
+  "langkah": "Ketik 'Keamanan'",
+  "harap": "Hanya data cocok",
+  "aktual": "25 data ditemukan.",
+  "status": "PASS",
+  "bukti": "AJ04.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-05",
+  "fitur": "Pencarian tidak cocok",
+  "langkah": "Ketik 'zzzxqv'",
+  "harap": "Pesan data tidak ditemukan",
+  "aktual": "Data tidak ditemukan.",
+  "status": "PASS",
+  "bukti": "AJ05.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-06",
+  "fitur": "Cari di halaman akhir",
+  "langkah": "Halaman 21 lalu ketik 'PHP'",
+  "harap": "Kembali ke halaman 1",
+  "aktual": "Halaman 1 dari 3",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-07",
+  "fitur": "Input kosong",
+  "langkah": "Hapus kata kunci",
+  "harap": "Semua data dengan pagination",
+  "aktual": "201 data ditemukan.",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "AJ-08",
+  "fitur": "Request gagal",
+  "langkah": "Request API diputus (simulasi)",
+  "harap": "Pesan gagal, tidak crash",
+  "aktual": "Data gagal dimuat.",
+  "status": "PASS",
+  "bukti": "AJ08.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-01",
+  "fitur": "Debounce",
+  "langkah": "Ketik 'testing' cepat",
+  "harap": "1 request",
+  "aktual": "1 request",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-02",
+  "fitur": "Halaman di luar rentang",
+  "langkah": "page=9999",
+  "harap": "Dikembalikan ke halaman terakhir",
+  "aktual": "current_page=21",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-03",
+  "fitur": "Kata kunci khusus",
+  "langkah": "q=%",
+  "harap": "Dicari sebagai teks biasa",
+  "aktual": "total=0",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-04",
+  "fitur": "SQL injection",
+  "langkah": "q=' OR 1=1 --",
+  "harap": "Tidak mengembalikan semua data",
+  "aktual": "total=0",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-05",
+  "fitur": "Keamanan tampilan",
+  "langkah": "Judul berisi tag HTML",
+  "harap": "Tampil sebagai teks",
+  "aktual": "Tag tampil sebagai teks",
+  "status": "PASS",
+  "bukti": "X05.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-06",
+  "fitur": "CSRF",
+  "langkah": "POST hapus tanpa token",
+  "harap": "403, data aman",
+  "aktual": "HTTP 403",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-07",
+  "fitur": "Judul terlalu panjang",
+  "langkah": "300 karakter",
+  "harap": "Pesan validasi, bukan Fatal error",
+  "aktual": "Judul maksimal 200 karakter.",
+  "status": "PASS",
+  "bukti": "X07.png",
+  "waktu": "2026-12-22 19:29"
+ },
+ {
+  "id": "X-08",
+  "fitur": "Hak akses (regresi)",
+  "langkah": "Role user buka admin/kelola",
+  "harap": "403",
+  "aktual": "403 - tidak memiliki hak akses",
+  "status": "PASS",
+  "bukti": "",
+  "waktu": "2026-12-22 19:29"
+ }
+]
